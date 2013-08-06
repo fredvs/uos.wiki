@@ -6,7 +6,6 @@ With UOS you can:
 
 . Listen to mp3, ogg, wav, flac,... audio files.
 
-
 . With 16, 32 or float 32 bit resolution.
 
 . Record all types of input into file.
@@ -27,14 +26,12 @@ First : add uos.pas in your uses section.
 
 Then load libraries with:
 
-  **LoadLib**;           
+  LoadLib;            
              
 
 ***
 
--Let's play a sound file...
-
-Create the player :
+_-Let's play a sound file..._
 
  Player1 := TUOS_Player.Create(True,self); 
     
@@ -42,96 +39,107 @@ Create the player :
 
  Player1.AddFromFile('MySong.mp3');    //// Input from audio file 
 
-And lets play it...
+_And lets play it..._
 
   Player1.Play;                         //// Play the song...
 
 ***
 
--Let's play a sound file with some dsp effect:
+_-Let's play a sound file with some dsp effect:_
 
-First create the player :
+ Player1 := TUOS_Player.Create(True,self); 
+   
+ Player1.AddIntoDevOut ;             //// Output into OUT Device
 
- ** Player1 := TUOS_Player.Create(True,self);  **   
- ** Player1.AddIntoDevOut ; **              //// Output into OUT Device
- ** Player1.AddFromFile('MySong.ogg');   ** //// Input from audio file 
- ** Player1.AddDSPIn(1); **                 //// Add how many dsp you want
-**  Player1.AddDSPIn(2);**
+ Player1.AddFromFile('MySong.ogg');  //// Input from audio file 
 
-And lets play it...
+ Player1.AddDSPIn(1);                //// Add how many dsp you want
 
- ** Player1.Play;**                         //// Play the song with DSP effect...
+ Player1.AddDSPIn(2);
 
+_And lets play it..._
 
-***
-
--Listen to your mic into your loudspeakers :
-
-Create the player:
-
- ** Player1 := TUOS_Player.Create(True,self); **    
- ** Player1.AddIntoDevOut ; **              //// Output into OUT Device
-**  Player1.AddFromDevIn ; **              //// Input from IN Device
-
-And lets play it...
-
- ** Player1.Play; **                        //// Listen to your mic in your loudspeakers...
+ Player1.Play;                         //// Play the song with DSP effect...
 
 
 ***
 
--Now, ear your mic, listen to a mp3, apply some effects and record the mic into wav file at same time:
+_-Listen to your mic into your loudspeakers :_
 
-Create the player :
+ Player1 := TUOS_Player.Create(True,self); 
+    
+ Player1.AddIntoDevOut ;               //// Output into OUT Device
 
- ** Player1 := TUOS_Player.Create(True); ** 
- ** Player1.AddIntoDevOut ; **              //// Output into OUT Device
-**  Player1.AddIntoFile('Myrecord.wav') ; **              //// Output into OUT Device
- ** Player1.AddFromDevIn ;**              //// Input from IN Device
-**  Player1.AddDSPIn(1); **                //// Add how many dsp you want
-**  Player1.AddDSPIn(2);**
-  **Player2 := TUOS_Player.Create(True);**
- ** Player2.AddFromFile('MySong.mp3'); **   //// the background audio file
- ** Player2.AddIntoDevOut ;**               //// Output into OUT Device;
+ Player1.AddFromDevIn ;                //// Input from IN Device
 
-And lets play it...
+_And lets play it..._
 
- ** Player1.Play;**                         //// Listen your mic with DSP effects and record it ...
- ** Player2.Play; **       //// Listen to mp3 together with recording
+ Player1.Play;                        //// Listen to your mic in your loudspeakers...
+
+
+***
+
+_-Now, ear your mic, listen to a mp3, apply some effects and record the mic into wav file at same time:_
+
+ Player1 := TUOS_Player.Create(True); 
+ 
+ Player1.AddIntoDevOut ;                  //// Output into OUT Device
+
+ Player1.AddIntoFile('Myrecord.wav') ;    //// Output into OUT Device
+
+ Player1.AddFromDevIn ;                   //// Input from IN Device
+
+ Player1.AddDSPIn(1);                     //// Add how many dsp you want
+
+ Player1.AddDSPIn(2);
+
+ Player2 := TUOS_Player.Create(True);
+
+ Player2.AddFromFile('MySong.mp3');        //// the background audio file
+
+ Player2.AddIntoDevOut ;                   //// Output into OUT Device;
+
+_And lets play it..._
+
+ Player1.Play;             //// Listen your mic with DSP effects and record it ...
+
+ Player2.Play;            //// Listen to mp3 together with recording
 
 
 ***
 
 Here are the basic UOS procedures : Each procedure has his equivalent with argument for custom parameters...
 
-Quote
+  _Init Procedures :_
 
-  _ Init Procedures :_
-  ** LoadLib;**                 //// Load dynamic libraries
-  ** InitLib();  **             //// Init those libraries
+   LoadLib;                 //// Load dynamic libraries
 
-  _ Output Procedures:_
-  ** AddIntoDevOut();  **       //// Output into OUT Device
-  ** AddIntoFile();   **        //// Output into Wav File
+  _Output Procedures:_
 
-  _ Input Procedures:_
-   **AddFromDevIn(); **         //// Input from IN device
-  ** AddFromFile(); **          //// Input from Audio File
-  ** InputLength(); **          //// Lenght of Input in samples
-  ** InputPosition();  **       //// Get position
- **  Seek();  **                //// Change position
+    AddIntoDevOut();       //// Output into OUT Device
+    AddIntoFile();         //// Output into Wav File
 
-  _ Player Procedures:_   
-  ** Play; **                   //// Start playing
-  ** RePlay; **                 //// Resume playing after pause
-  ** Stop; **                   //// Stop playing and free thread
-  ** Pause; **                  //// Pause playing
+  _Input Procedures:_
 
- _  DSP Procedures :  _               
-  ** AddDSPIn()   **            //// DSP procedure for input
-  ** AddDSPOut()  **            //// DSP procedure for output
-  ** SetDSPin() **              //// Set DSP In
-  ** SetDSPout() **             //// Set DSP out
+    AddFromDevIn();         //// Input from IN device
+    AddFromFile();          //// Input from Audio File
+    InputLength();          //// Lenght of Input in samples
+    InputPosition();        //// Get position
+    Seek();                 //// Change position
+
+  _Player Procedures:_ 
+  
+    Play;                   //// Start playing
+    RePlay;                 //// Resume playing after pause
+    Stop;                   //// Stop playing and free thread
+    Pause;                  //// Pause playing
+
+ _DSP Procedures :_  
+             
+    AddDSPIn()              //// DSP procedure for input
+    AddDSPOut()             //// DSP procedure for output
+    SetDSPin()              //// Set DSP In
+    SetDSPout()             //// Set DSP out
 
 
 
