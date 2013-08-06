@@ -108,7 +108,7 @@ _And lets play it..._
 
 ***
 
-Here are the basic UOS procedures : Each procedure has his equivalent with argument for custom parameters...
+Here are the basic **uos** procedures : Each procedure has his equivalent with argument for custom parameters...
 
   _Init Procedures :_
 
