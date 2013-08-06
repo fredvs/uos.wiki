@@ -36,13 +36,13 @@ Then load libraries with:
 
 Create the player :
 
- ** Player1 := TUOS_Player.Create(True,self)**;     
-**  Player1.AddIntoDevOut **;               //// Output into OUT Device
- ** Player1.AddFromFile('MySong.mp3')**;    //// Input from audio file 
+ Player1 := TUOS_Player.Create(True,self);     
+ Player1.AddIntoDevOut ;               //// Output into OUT Device
+ Player1.AddFromFile('MySong.mp3');    //// Input from audio file 
 
 And lets play it...
 
-  **Player1.Play;**                         //// Play the song...
+  Player1.Play;                         //// Play the song...
 
 ***
 
