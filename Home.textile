@@ -3,3 +3,6 @@ Welcome to the **uos** wiki!
 The best way to show how uos works is to look at the examples in uos/ packages.
 All is included, you only have to compile the demos and run it...
 
+Fred van Stappen
+fiens@hotmail.com
+
