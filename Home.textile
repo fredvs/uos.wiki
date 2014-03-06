@@ -9,11 +9,9 @@ First : add uos in your uses section.
 ***
  _-Load the libraries :_
   uos_LoadLib(PortAudioFileName, SndFileFileName, Mpg123FileName, SoundTouchFileName); /// full path of libraries
-***
  
 _-Let's play a sound file..._
 
- Create the player :
     **uos_CreatePlayer(0); ** /// you may create how many players you want, from 0 to to what you computer can do...
     **uos_AddIntoDevOut(0); **  //// Add Output with default parameters     
     **uos_AddFromFile(0,'MySong.mp3'); **    //// Input from audio file 
