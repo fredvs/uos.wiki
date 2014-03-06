@@ -1,0 +1,82 @@
+Welcome to the **uos** wiki!
+***
+**uos** unifies the best open-source audio libraries. 
+***
+With **uos** you can:
+
+. Listen to mp3, ogg, wav, flac,... audio files.
+
+. With 16, 32 or float 32 bit resolution.
+
+. Record all types of input into file.
+
+. Add DSP effects and filters, however many you want and record it.
+
+. Listen to multiple inputs and outputs.
+***
+
+The best way to show how uos works is to look at the examples in uos/uoslib packages. All is included, you only have to compile the demos and run it...
+
+Here some examples how to use uos :
+
+First : add uos in your uses section.
+
+***
+ _Load the libraries :_
+***
+  uos_LoadLib(PortAudioFileName, SndFileFileName, Mpg123FileName, SoundTouchFileName); /// full path of libraries
+***
+ 
+_-Let's play a sound file..._
+
+ Create the player :
+    **uos_CreatePlayer(0); ** /// you may create how many players you want, from 0 to to what you computer can do...
+    **uos_AddIntoDevOut(0); **  //// Add Output with default parameters     
+    **uos_AddFromFile(0,'MySong.mp3'); **    //// Input from audio file 
+
+_And lets play it..._
+
+   **uos_Play(0);**                           //// Play the song...
+***
+
+Here are the basic **uos** procedures : Each procedure has his equivalent with argument for custom parameters...
+
+  _Init Procedures :_
+
+   uos_LoadLib; (uos_LoadLibs for uoslib)        //// Load dynamic libraries
+   uos_UnLoadLib;
+
+  _Output Procedures: _
+
+   uos_AddIntoDevOut();         //// Output into OUT Device
+   uos_AddIntoFile();           //// Output into Wav File
+
+
+  _Input Procedures:_
+
+    uos_AddFromDevIn();          //// Input from IN device
+   uos_AddFromFile();           //// Input from Audio File
+   uos_InputLength();           //// Lenght of Input in samples
+   uos_InputPosition();         //// Get position
+   uos_Seek();                  //// Change position
+    
+  _Player Procedures:_ 
+  
+   uos_Play;                    //// Start playing
+   uos_RePlay;                  //// Resume playing after pause
+   uos_Stop;                    //// Stop playing and free thread
+   uos_Pause;                   //// Pause playing
+
+ _DSP Procedures :_  
+             
+   uos_AddDSPIn()               //// DSP procedure for input
+   uos_AddDSPOut()              //// DSP procedure for output
+   uos_SetDSPin()               //// Set DSP In
+   uos_SetDSPout()              //// Set DSP out
+   uos_SetDSPVolumeIn           //// Set Volume
+   uos_AddFilterIn              //// Add filer
+   uos_AddPlugin               //// Add pluggin
+
+
+
+
