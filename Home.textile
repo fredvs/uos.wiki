@@ -1,19 +1,4 @@
 Welcome to the **uos** wiki!
-***
-**uos** unifies the best open-source audio libraries. 
-***
-With **uos** you can:
-
-. Listen to mp3, ogg, wav, flac,... audio files.
-
-. With 16, 32 or float 32 bit resolution.
-
-. Record all types of input into file.
-
-. Add DSP effects and filters, however many you want and record it.
-
-. Listen to multiple inputs and outputs.
-***
 
 The best way to show how uos works is to look at the examples in uos/uoslib packages. All is included, you only have to compile the demos and run it...
 
