@@ -7,8 +7,7 @@ Here some examples how to use uos :
 First : add uos in your uses section.
 
 ***
- _Load the libraries :_
-***
+ _-Load the libraries :_
   uos_LoadLib(PortAudioFileName, SndFileFileName, Mpg123FileName, SoundTouchFileName); /// full path of libraries
 ***
  
